@@ -1,6 +1,6 @@
 [tools]
 python = "3.15.2"
-kubectl = "1.37.3"
+kubectl = "1.37.4"
 terraform = "1.17.3"
 helm = "4.3.3"
 kustomize = "5.8"
