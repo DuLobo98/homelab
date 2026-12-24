@@ -35,3 +35,15 @@ longhornManager:
     limits:
       cpu: 500m
       memory: 384Mi
+
+# Longhorn 1.12 restricts ingress to its components. Without this, Prometheus
+# can't scrape longhorn-manager and the Longhorn alerts stop firing. Port 9500
+# also serves the manager REST API, so keep the selector narrow.
+networkPolicies:
+  metricsScrapeSources:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: prometheus-stack
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: prometheus
