@@ -4,7 +4,7 @@ terraform {
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"
-      version = "~> 0.124.0"
+      version = "~> 0.127.0"
     }
     talos = {
       source  = "siderolabs/talos"
@@ -12,7 +12,7 @@ terraform {
     }
     onepassword = {
       source  = "1Password/onepassword"
-      version = "~> 3.4.0"
+      version = "~> 3.5.0"
     }
     local = {
       source  = "hashicorp/local"
