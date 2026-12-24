@@ -5,6 +5,7 @@ defaultSettings:
   replicaAutoBalance: best-effort
   nodeDownPodDeletionPolicy: "delete-both-statefulset-and-deployment-pod"
   allowRecurringJobWhileVolumeDetached: true
+  concurrentAutomaticEngineUpgradePerNodeLimit: 3
   autoCleanupRecurringJobBackupSnapshot: true
   createDefaultDiskLabeledNodes: true
   defaultLonghornStaticStorageClass: "longhorn"
