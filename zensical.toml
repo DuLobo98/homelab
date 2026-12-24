@@ -35,6 +35,7 @@ nav = [
       { "Prometheus alert" = "operations/runbooks/prometheus-alert.md" },
     ] },
     { "Post-incident reviews" = [
+      { "23/12/2026 Longhorn disk pressure" = "operations/post-incident-reviews/pir-23-12-2026-longhorn-disk-pressure.md" },
       { "PIR template" = "operations/post-incident-reviews/pir-template.md" },
     ] },
   ] },

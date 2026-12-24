@@ -1,0 +1,74 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: longhorn-alerts
+  namespace: longhorn-system
+  labels:
+    prometheus: kube-prometheus-stack
+spec:
+  groups:
+    - name: longhorn-capacity-and-health
+      rules:
+        - alert: LonghornDiskSpaceLow
+          expr: 100 * (1 - max by (node, disk) (longhorn_disk_usage_bytes)
+              / max by (node, disk) (longhorn_disk_capacity_bytes)) < 35
+          for: 15m
+          labels:
+            severity: warning
+            namespace: longhorn-system
+          annotations:
+            summary: Longhorn disk space is running low
+            description: 'Longhorn disk {{ $labels.disk }} on {{ $labels.node }} has {{ printf "%.1f" $value }}% free space. Longhorn stops scheduling at the configured 25% minimum.'
+        - alert: LonghornDiskSpaceCritical
+          expr: |
+            100 * (1 - max by (node, disk) (longhorn_disk_usage_bytes)
+              / max by (node, disk) (longhorn_disk_capacity_bytes)) < 25
+          for: 5m
+          labels:
+            severity: critical
+            namespace: longhorn-system
+          annotations:
+            summary: Longhorn disk is below its free-space minimum
+            description: 'Longhorn disk {{ $labels.disk }} on {{ $labels.node }} has {{ printf "%.1f" $value }}% free space, below the configured 25% scheduling minimum.'
+        - alert: LonghornDiskUnschedulable
+          expr: max by (node, disk) (longhorn_disk_status{condition="schedulable"}) == 0
+          for: 5m
+          labels:
+            severity: critical
+            namespace: longhorn-system
+          annotations:
+            summary: Longhorn disk is unschedulable
+            description: 'Longhorn cannot schedule replicas to disk {{ $labels.disk }} on {{ $labels.node }}. Check the disk conditions for the reason.'
+        - alert: LonghornVolumeActualSizeHigh
+          expr: |
+            (
+              max by (volume, pvc, pvc_namespace) (longhorn_volume_actual_size_bytes)
+              / max by (volume, pvc, pvc_namespace) (longhorn_volume_capacity_bytes)
+            ) > 3
+            and
+            max by (volume, pvc, pvc_namespace) (longhorn_volume_actual_size_bytes) > 10 * 1024 * 1024 * 1024
+          for: 30m
+          labels:
+            severity: warning
+            namespace: longhorn-system
+          annotations:
+            summary: Longhorn volume has high actual storage usage
+            description: 'Volume {{ $labels.volume }} ({{ $labels.pvc_namespace }}/{{ $labels.pvc }}) uses {{ printf "%.1f" $value }} times its provisioned size per replica. Check snapshots and rebuilds.'
+        - alert: LonghornVolumeDegraded
+          expr: max by (volume, pvc, pvc_namespace) (longhorn_volume_robustness{state="degraded"}) == 1
+          for: 10m
+          labels:
+            severity: warning
+            namespace: longhorn-system
+          annotations:
+            summary: Longhorn volume is degraded
+            description: 'Volume {{ $labels.volume }} ({{ $labels.pvc_namespace }}/{{ $labels.pvc }}) has reduced replica redundancy.'
+        - alert: LonghornVolumeFaulted
+          expr: max by (volume, pvc, pvc_namespace) (longhorn_volume_robustness{state="faulted"}) == 1
+          for: 2m
+          labels:
+            severity: critical
+            namespace: longhorn-system
+          annotations:
+            summary: Longhorn volume is faulted
+            description: 'Volume {{ $labels.volume }} ({{ $labels.pvc_namespace }}/{{ $labels.pvc }}) is faulted; investigate availability and replica health.'
