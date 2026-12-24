@@ -45,3 +45,12 @@ networkPolicies:
       podSelector:
         matchLabels:
           app.kubernetes.io/name: prometheus
+
+longhornGlobalManager:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 384Mi
