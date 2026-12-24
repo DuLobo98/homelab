@@ -1,0 +1,17 @@
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: backup-daily-monitoring
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: 0 1 * * *
+  groups:
+    - monitoring
+  labels:
+    schedule: daily
+  name: backup-daily-monitoring
+  parameters:
+    full-backup-interval: "7"
+  retain: 7
+  task: backup

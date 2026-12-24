@@ -15,5 +15,6 @@ Prometheus sends warning and critical alerts to the configured Discord webhook. 
 | Alert or signal | Runbook |
 | --- | --- |
 | `ExternalSecretsOnePasswordStoreNotReady` | [External Secrets store unavailable](runbooks/external-secrets-store.md) |
+| Longhorn disk, volume size or health alert | [Longhorn storage alert](runbooks/longhorn-storage-alert.md) |
 | Argo CD sync failed or application health degraded | [Argo CD application failure](runbooks/argocd-application.md) |
 | Prometheus warning or critical alert | [Prometheus alert](runbooks/prometheus-alert.md) |
