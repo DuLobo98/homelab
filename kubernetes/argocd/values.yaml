@@ -68,6 +68,7 @@ metrics:
 
 notifications:
   enabled: true
+  argocdUrl: https://argocd.home.lobotechworks.pt
   secret:
     create: false # Managed via notifications-external-secret.yaml
   notifiers:
@@ -76,6 +77,28 @@ notifications:
       headers:
         - name: Content-Type
           value: application/json
+  triggers:
+    trigger.on-sync-failed: |
+      - when: app.status.operationState != nil and app.status.operationState.phase in ['Error', 'Failed']
+        oncePer: app.status.operationState.startedAt
+        send: [app-sync-failed]
+    trigger.on-health-degraded: |
+      - when: app.status.health.status == 'Degraded'
+        send: [app-health-degraded]
+  templates:
+    # Discord rejects messages over 2000 characters, hence the trunc.
+    template.app-sync-failed: |
+      webhook:
+        discord:
+          method: POST
+          body: |
+            {"content": {{ printf ":x: **%s** sync failed\n%s\n<%s/applications/%s>" .app.metadata.name (.app.status.operationState.message | trunc 1500) .context.argocdUrl .app.metadata.name | toJson }}}
+    template.app-health-degraded: |
+      webhook:
+        discord:
+          method: POST
+          body: |
+            {"content": {{ printf ":warning: **%s** is degraded\n<%s/applications/%s>" .app.metadata.name .context.argocdUrl .app.metadata.name | toJson }}}
   subscriptions:
     - recipients:
         - discord
