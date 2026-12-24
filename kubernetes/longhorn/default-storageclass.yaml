@@ -26,7 +26,5 @@ data:
       dataEngine: "v1"
       recurringJobSelector: |
         [
-          {"name": "daily", "isGroup": true},
-          {"name": "weekly", "isGroup": true},
-          {"name": "monthly", "isGroup": true}
+          {"name": "default", "isGroup": true}
         ]

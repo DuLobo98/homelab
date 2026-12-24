@@ -6,7 +6,12 @@ resources:
   - httproute.yaml
   - longhorn-alerts.yaml
   - backup.yaml
+  - backup-critical.yaml
+  - backup-monitoring.yaml
+  - snapshot.yaml
+  - snapshot-critical.yaml
   - critical-storageclass.yaml
+  - monitoring-storageclass.yaml
   - rustfs-external-secret.yaml
 helmCharts:
   - name: longhorn

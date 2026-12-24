@@ -1,0 +1,38 @@
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: snapshot-12h
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: 0 */12 * * *
+  groups:
+    - default
+  labels:
+    backup: snapshot
+    critical: "false"
+    schedule: 12h
+  name: snapshot-12h
+  parameters: {}
+  retain: 5
+  task: snapshot-force-create
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: snapshot-cleanup
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: 0 5 * * *
+  groups:
+    - default
+    - monitoring
+  labels:
+    backup: cleanup
+    critical: "false"
+    schedule: daily
+  name: snapshot-cleanup
+  parameters: {}
+  retain: 0
+  task: snapshot-cleanup

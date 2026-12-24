@@ -1,0 +1,59 @@
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: backup-daily-critical
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: 0 0 * * *
+  groups:
+    - critical
+  labels:
+    backup: full
+    critical: "true"
+    schedule: daily
+  name: backup-daily-critical
+  parameters:
+    full-backup-interval: "1"
+  retain: 15
+  task: backup-force-create
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: backup-weekly-critical
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: 0 2 * * 0
+  groups:
+    - critical
+  labels:
+    backup: full
+    critical: "true"
+    schedule: weekly
+  name: backup-weekly-critical
+  parameters:
+    full-backup-interval: "1"
+  retain: 8
+  task: backup-force-create
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: backup-monthly-critical
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: 0 4 1 * *
+  groups:
+    - critical
+  labels:
+    backup: full
+    critical: "true"
+    schedule: monthly
+  name: backup-monthly-critical
+  parameters:
+    full-backup-interval: "1"
+  retain: 6
+  task: backup-force-create

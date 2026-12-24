@@ -1,0 +1,37 @@
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: snapshot-hourly
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: 0 * * * *
+  groups:
+    - critical
+  labels:
+    backup: snapshot
+    critical: "true"
+    schedule: hourly
+  name: snapshot-hourly
+  parameters: {}
+  retain: 48
+  task: snapshot-force-create
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: snapshot-cleanup-critical
+  namespace: longhorn-system
+spec:
+  concurrency: 1
+  cron: 0 */2 * * *
+  groups:
+    - critical
+  labels:
+    backup: cleanup
+    critical: "true"
+    schedule: 2h
+  name: snapshot-cleanup-critical
+  parameters: {}
+  retain: 0
+  task: snapshot-cleanup
