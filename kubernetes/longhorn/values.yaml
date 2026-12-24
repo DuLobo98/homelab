@@ -36,3 +36,12 @@ longhornManager:
     limits:
       cpu: 500m
       memory: 384Mi
+
+networkPolicies:
+  metricsScrapeSources:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: prometheus-stack
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: prometheus
