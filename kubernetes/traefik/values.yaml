@@ -4,6 +4,8 @@ deployment:
 podDisruptionBudget:
   enabled: true
   minAvailable: 1
+  # Let a node drain evict unready pods even when the budget is not met
+  unhealthyPodEvictionPolicy: AlwaysAllow
 
 ingressClass:
   enabled: true
